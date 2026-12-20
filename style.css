@@ -13,6 +13,7 @@ body {
 .title, .subtitle {
     margin-top: 2%;
     margin-bottom: 0%;
+    text-transform: uppercase;
 }
 
 .title {
@@ -42,11 +43,46 @@ main {
 }
 
 .sidebar {
-    width: 45%;
+    width: 40%;
     height: 80%;
     background-color: rgb(230, 230, 230);
     border: 2px solid rgb(0, 0, 0);
     border-radius: 3px;
+    padding-left: 2%;
+    padding-right: 2%;
+}
+
+.sidebar-title-divider {
+    height: 1px;
+    background-color: rgb(0, 0, 0);
+    width: 90%;
+    margin-left: 5%;
+    margin-top: 0%;
+}
+
+.sides {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2%;
+    margin-bottom: 2%;
+    font-size: 20px;
+}
+
+.sides-slider {
+    width: 60%;
+    accent-color: rgb(0, 0, 0);
+}
+
+.sides-value {
+    text-align: center;
+}
+
+.sidebar-sides-divider {
+    height: 1px;
+    background-color: rgb(0, 0, 0);
+    width: 90%;
+    margin-left: 5%;
+    margin-top: 0%;
 }
 
 .canvas {
