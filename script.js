@@ -13,6 +13,7 @@ for (const [sliderId, valueId] of sliders) {
 
     slider.addEventListener("input", () => {
         valueLabel.textContent = slider.value;
+        drawPolygon();
     });
 }
 
@@ -28,8 +29,8 @@ resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
 function drawPolygon() {
-    const sides = 8;
-    const distance = 50;
+    const sides = Number(document.getElementById("sides-slider").value);
+    const distance = 100;
 
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
@@ -57,9 +58,10 @@ function drawPolygon() {
 }
 
 resizeCanvas();
-drawPolygon();
 
 window.addEventListener("resize", () => {
     resizeCanvas();
     drawPolygon();
 });
+
+drawPolygon();
