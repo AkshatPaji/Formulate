@@ -10,6 +10,8 @@ const sliders = [
 for (const [sliderId, valueId] of sliders) {
     const slider = document.getElementById(sliderId);
     const valueLabel = document.getElementById(valueId);
+    
+    valueLabel.textContent = slider.value;
 
     slider.addEventListener("input", () => {
         valueLabel.textContent = slider.value;
