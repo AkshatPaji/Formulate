@@ -50,6 +50,7 @@ main {
     border-radius: 3px;
     padding-left: 2%;
     padding-right: 2%;
+    min-width: fit-content;
 }
 
 .sidebar-divider {
