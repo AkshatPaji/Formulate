@@ -6,7 +6,7 @@ Adjust the sides, rotation and styling to generate different polygons in real ti
 
 ## Preview
 
-[Live Website](being deplopyed)
+[Live Website](https://akshatpaji.github.io/Formulate/)
 
 ## About
 
