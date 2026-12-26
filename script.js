@@ -1,7 +1,7 @@
 const sliders = [
     ["sides-slider", "sides-value"],
     ["distance-slider", "distance-value"],
-    ["angle-slider", "angle-value"],
+    ["rotation-slider", "rotation-value"],
     ["radius-slider", "radius-value"],
     ["width-slider", "width-value"],
     ["fill-opacity-slider", "fill-opacity-value"]
@@ -31,6 +31,7 @@ window.addEventListener("resize", resizeCanvas);
 function drawPolygon() {
     const sides = Number(document.getElementById("sides-slider").value);
     const distance = Number(document.getElementById("distance-slider").value);
+    const rotation = Number(document.getElementById("rotation-slider").value);
 
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
@@ -39,7 +40,7 @@ function drawPolygon() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     for (let i = 0; i < sides; i++) {
-        const angle = (Math.PI * 2 / sides) * i;
+        const angle = (Math.PI * 2 / sides) * i + (rotation * Math.PI / 180);
         const x = centerX + distance * Math.cos(angle);
         const y = centerY + distance * Math.sin(angle);
 
