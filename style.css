@@ -84,11 +84,18 @@ main {
     border-collapse: collapse;
 }
 
-.info-table th,
+.info-table th {
+    border: 1px solid rgb(0, 0, 0);
+    padding: 8px;
+    text-align: left;
+    width: 30%;
+}
+
 .info-table td {
     border: 1px solid rgb(0, 0, 0);
     padding: 8px;
     text-align: left;
+    width: 70%;
 }
 
 

@@ -16,6 +16,9 @@ for (const [sliderId, valueId] of sliders) {
     slider.addEventListener("input", () => {
         valueLabel.textContent = slider.value;
         drawPolygon();
+        updateShapeInfo();
+        updateArea();
+        updatePerimeter();
     });
 }
 
@@ -84,3 +87,48 @@ window.addEventListener("resize", () => {
 });
 
 drawPolygon();
+
+function updateShapeInfo() {
+    const sides = Number(document.getElementById("sides-slider").value);
+
+    const shapeNames = {
+        3: "Triangle",
+        4: "Square",
+        5: "Pentagon",
+        6: "Hexagon",
+        7: "Heptagon",
+        8: "Octagon",
+        9: "Nonagon",
+        10: "Decagon",
+        11: "Hendecagon",
+        12: "Dodecagon"
+    };
+
+    const shapeName = shapeNames[sides] || `${sides}-gon`;
+
+    document.getElementById("shape-value").textContent = shapeName;
+}
+
+updateShapeInfo();
+
+function updateArea() {
+    const sides = Number(document.getElementById("sides-slider").value);
+    const radius = Number(document.getElementById("distance-slider").value);
+
+    const area = (sides / 2) * radius ** 2 * Math.sin((2 * Math.PI) / sides);
+
+    document.getElementById("area-value").textContent = area.toFixed(2) + " units²";
+}
+
+updateArea();
+
+function updatePerimeter() {
+    const sides = Number(document.getElementById("sides-slider").value);
+    const radius = Number(document.getElementById("distance-slider").value);
+
+    const perimeter = 2 * sides * radius * Math.sin(Math.PI / sides);
+
+    document.getElementById("perimeter-value").textContent = perimeter.toFixed(2) + " units";
+}
+
+updatePerimeter();
