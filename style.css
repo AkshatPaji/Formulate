@@ -61,53 +61,40 @@ main {
     margin-top: 0%;
 }
 
-.sides {
+.input-div {
     display: flex;
     justify-content: space-between;
     font-size: 20px;
     margin: 2%;
 }
 
-.sides-slider {
-    width: 60%;
+.slider {
+    width: 100%;
     accent-color: rgb(0, 0, 0);
 }
 
-.sides-value {
+.value {
     text-align: center;
 }
 
-.radius {
-    display: flex;
-    justify-content: space-between;
-    font-size: 20px;
-    margin: 2%;
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-.radius-slider {
-    width: 85%;
-    accent-color: rgb(0, 0, 0);
+.info-table th,
+.info-table td {
+    border: 1px solid rgb(0, 0, 0);
+    padding: 8px;
+    text-align: left;
 }
 
-.radius-value {
+.info {
+    font-size: 15px;
     text-align: center;
+    margin-top: 2%;
 }
 
-.angle {
-    display: flex;
-    justify-content: space-between;
-    font-size: 20px;
-    margin: 2%;
-}
-
-.angle-slider {
-    width: 85%;
-    accent-color: rgb(0, 0, 0);
-}
-
-.angle-value {
-    text-align: center;
-}
 
 .sidebar label,
 .sidebar input[type="text"],
