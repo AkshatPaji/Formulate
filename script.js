@@ -33,6 +33,7 @@ window.addEventListener("resize", resizeCanvas);
 document.getElementById("stroke-color").addEventListener("input", drawPolygon);
 document.getElementById("fill-color").addEventListener("input", drawPolygon);
 
+
 function drawPolygon() {
     const sides = Number(document.getElementById("sides-slider").value);
     const distance = Number(document.getElementById("distance-slider").value);
@@ -62,9 +63,14 @@ function drawPolygon() {
     
     ctx.lineWidth = Number(document.getElementById("width-slider").value);
 
+    const fillOpacity = Number(document.getElementById("fill-opacity-slider").value);
     ctx.fillStyle = document.getElementById("fill-color").value;
+
+    ctx.globalAlpha = fillOpacity;
+
     ctx.fill()
-    
+    ctx.globalAlpha = 1.0; 
+
     ctx.stroke();
 
     
