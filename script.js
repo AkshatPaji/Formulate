@@ -30,7 +30,7 @@ window.addEventListener("resize", resizeCanvas);
 
 function drawPolygon() {
     const sides = Number(document.getElementById("sides-slider").value);
-    const distance = 100;
+    const distance = Number(document.getElementById("distance-slider").value);
 
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
