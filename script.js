@@ -30,6 +30,8 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
+document.getElementById("stroke-color").addEventListener("input", drawPolygon);
+
 function drawPolygon() {
     const sides = Number(document.getElementById("sides-slider").value);
     const distance = Number(document.getElementById("distance-slider").value);
@@ -54,7 +56,9 @@ function drawPolygon() {
     }
 
     ctx.closePath();
-    ctx.strokeStyle = "black";
+
+    ctx.strokeStyle = document.getElementById("stroke-color").value;
+    
     ctx.lineWidth = Number(document.getElementById("width-slider").value);
     ctx.stroke();
 }
