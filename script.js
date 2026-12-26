@@ -31,6 +31,7 @@ resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
 document.getElementById("stroke-color").addEventListener("input", drawPolygon);
+document.getElementById("fill-color").addEventListener("input", drawPolygon);
 
 function drawPolygon() {
     const sides = Number(document.getElementById("sides-slider").value);
@@ -60,7 +61,13 @@ function drawPolygon() {
     ctx.strokeStyle = document.getElementById("stroke-color").value;
     
     ctx.lineWidth = Number(document.getElementById("width-slider").value);
+
+    ctx.fillStyle = document.getElementById("fill-color").value;
+    ctx.fill()
+    
     ctx.stroke();
+
+    
 }
 
 resizeCanvas();
