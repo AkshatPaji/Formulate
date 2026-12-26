@@ -15,3 +15,14 @@ for (const [sliderId, valueId] of sliders) {
         valueLabel.textContent = slider.value;
     });
 }
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function sizeCanvas() {
+    canvas.width = canvas.clientWidth;
+    canvas.height = canvas.clientHeight;
+}
+
+sizeCanvas();
+window.addEventListener("resize", sizeCanvas);
