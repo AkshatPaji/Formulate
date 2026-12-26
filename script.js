@@ -19,10 +19,47 @@ for (const [sliderId, valueId] of sliders) {
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-function sizeCanvas() {
+function resizeCanvas() {
     canvas.width = canvas.clientWidth;
     canvas.height = canvas.clientHeight;
 }
 
-sizeCanvas();
-window.addEventListener("resize", sizeCanvas);
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function drawPolygon() {
+    const sides = 8;
+    const distance = 50;
+
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+
+    ctx.beginPath();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < sides; i++) {
+        const angle = (Math.PI * 2 / sides) * i;
+        const x = centerX + distance * Math.cos(angle);
+        const y = centerY + distance * Math.sin(angle);
+
+        if (i === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
+    }
+
+    ctx.closePath();
+
+    ctx.strokeStyle = "black";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+}
+
+resizeCanvas();
+drawPolygon();
+
+window.addEventListener("resize", () => {
+    resizeCanvas();
+    drawPolygon();
+});
