@@ -54,9 +54,8 @@ function drawPolygon() {
     }
 
     ctx.closePath();
-
     ctx.strokeStyle = "black";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = Number(document.getElementById("width-slider").value);
     ctx.stroke();
 }
 
