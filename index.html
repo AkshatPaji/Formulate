@@ -19,15 +19,21 @@
 
         <div class="sidebar">
             <h2>Configure</h2>
-            <hr class="sidebar-title-divider">
+            <hr class="sidebar-divider">
 
             <div class="sides">
                 <label for="sides">Number of Sides:</label>
-                <input type="range" name="sides-slider" id="sides" min="3" max="64" value="8" class="sides-slider">
                 <label for="sides" id="sides-value" class="sides-value">8</label>
+                <input type="range" name="sides-slider" id="sides" min="3" max="64" value="8" class="sides-slider">
             </div>
 
-            <hr class="sidebar-sides-divider">
+            <hr class="sidebar-divider">
+
+            <div class="radius">
+                <label for="radius">Radius:</label>
+                <label for="radius" id="radius-value" class="radius-value">100</label>
+                <input type="range" name="radius-slider" id="radius" min="10" max="200" value="100" class="radius-slider">
+            </div>
         </div>
 
         <div class="canvas">
